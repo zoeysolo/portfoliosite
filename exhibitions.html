@@ -77,6 +77,68 @@ header {
   text-align: right;
 }
 .year { margin-top: 24px; }
+.show {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 1.5fr;
+  gap: 40px;
+  padding: 28px 48px 40px;
+  border-top: 1px solid #d4d0c8;
+}
+.show-title {
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+.show-meta {
+  font-size: 10px;
+  color: #999;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+.show p {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: 14px;
+}
+.show .label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #999;
+  margin: 22px 0 8px;
+}
+.show .artists { font-size: 11px; color: #888; }
+.show-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: start;
+}
+.show-imgs a { display: block; }
+.show-imgs img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  background: #ddd9d2;
+}
+.credit {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  color: #bbb;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.list-gap { margin-top: 48px; }
+
 footer {
   padding: 24px 48px 48px;
   display: flex;
@@ -93,6 +155,7 @@ footer a:hover { color: #111; }
   .ex { grid-template-columns: 64px 1fr; gap: 4px 16px; }
   .ex-where { grid-column: 2; }
   .ex-type { display: none; }
+  .show { grid-template-columns: 1fr; gap: 24px; padding-left: 20px; padding-right: 20px; }
   header, .sec, .ex, footer { padding-left: 20px; padding-right: 20px; }
 }
 </style>
@@ -105,10 +168,49 @@ footer a:hover { color: #111; }
   <a href="index.html">Home</a>
 </nav>
 
+<div class="sec">Curation</div>
+
+<div class="show">
+  <div>
+    <div class="show-title">Cognitive Dissonance</div>
+    <div class="show-meta">Junior High LA, Glendale, CA<br>May 31 to June 23, 2024</div>
+    <p>A 16-artist group show of photography, painting, sculpture, and video about incongruity, playacting, and what it means to imagine and perform identity. It asks what opens up when we make room for contradiction.</p>
+    <p>Co-curated with Blue Reinhard and Oliver Otake as the collective Cognitive Dissonance. I organized the show, planned the layout and lighting, hung every piece, wrote the exhibition texts, and showed my own work.</p>
+    <div class="label">Artists</div>
+    <p class="artists">Genesis Andrade, Fiona Baler, Nina Barnett, Nola Clancy, Dominick Cocozza, Esther L Cohen, Izzy Dean, Rhianna Gides, Meredith Rae Hamilton, Caroline Ju, Oliver Otake, Blue Reinhard, Hannah Lupton Reinhard, Kate Renshaw-Lewis, Zoey Solomon, Christopher Warinofsky</p>
+  </div>
+  <div class="show-imgs">
+    <a href="assets/curation/cognitive-dissonance-1.jpg" target="_blank"><img loading="lazy" src="assets/curation/cognitive-dissonance-1.jpg" alt="Cognitive Dissonance installation view, paintings and pedestals at Junior High LA"></a>
+    <a href="assets/curation/cognitive-dissonance-2.jpg" target="_blank"><img loading="lazy" src="assets/curation/cognitive-dissonance-2.jpg" alt="Cognitive Dissonance installation view with sculpture and wall works"></a>
+    <a href="assets/curation/cognitive-dissonance-3.jpg" target="_blank"><img loading="lazy" src="assets/curation/cognitive-dissonance-3.jpg" alt="Photographs and a landscape painting on the gallery wall"></a>
+    <a href="assets/curation/cognitive-dissonance-4.jpg" target="_blank"><img loading="lazy" src="assets/curation/cognitive-dissonance-4.jpg" alt="Wall works above ceramic vessels on a plinth"></a>
+    <div class="credit">Photos by Jonah Ifcher</div>
+  </div>
+</div>
+
+<div class="show">
+  <div>
+    <div class="show-title">Silver Plated Secrets</div>
+    <div class="show-meta">MorYork, Eagle Rock, CA<br>February 8 to 18, 2025</div>
+    <p>MorYork is an artist's collection of found objects that doubles as a venue for sculpture, plays, and music. It's the opposite of a white cube, so we asked artists to make new work that responds to the objects already in the room.</p>
+    <p>Co-curated with Blue Reinhard and Oliver Otake. I organized the exhibition, worked out with each artist how their piece would live in the space, from custom frames to found vessels and small wall shelves, and hung all of the work.</p>
+    <div class="label">Artists</div>
+    <p class="artists">Fiona Baler, Matías Biraben, Esther L Cohen, Izzy Dean, Lorenzo Osterheim, Oliver Otake, Teddy Max Pozo, Elise Raphael, Blue Reinhard, Zoey Solomon, Aya Sugiura, Olivia Wiebe</p>
+  </div>
+  <div class="show-imgs">
+    <a href="assets/curation/silver-plated-secrets-1.jpg" target="_blank"><img loading="lazy" src="assets/curation/silver-plated-secrets-1.jpg" alt="Silver Plated Secrets installed among the found objects at MorYork"></a>
+    <a href="assets/curation/silver-plated-secrets-2.jpg" target="_blank"><img loading="lazy" src="assets/curation/silver-plated-secrets-2.jpg" alt="Wall works and a hanging framed piece at MorYork"></a>
+    <a href="assets/curation/silver-plated-secrets-3.jpg" target="_blank"><img loading="lazy" src="assets/curation/silver-plated-secrets-3.jpg" alt="A painting in a padded frame hung from the ceiling"></a>
+    <a href="assets/curation/silver-plated-secrets-4.jpg" target="_blank"><img loading="lazy" src="assets/curation/silver-plated-secrets-4.jpg" alt="Wide view of the show with a tall soft sculpture in front"></a>
+  </div>
+</div>
+
+<div class="list-gap"></div>
 <div class="sec">Exhibitions, Screenings &amp; Awards</div>
 
 <div class="year">
 <div class="sec">2026</div>
+<div class="ex"><span class="ex-when">Oct</span><span class="ex-what">Published in Warrens Zine, October issue</span><span class="ex-where"></span><span class="ex-type">Publication</span></div>
 <div class="ex"><span class="ex-when">Aug</span><span class="ex-what">Screening with Open Secret</span><span class="ex-where">Eskişehir, Türkiye</span><span class="ex-type">Screening</span></div>
 <div class="ex"><span class="ex-when">Mar</span><span class="ex-what">Curated group show of my art students</span><span class="ex-where">CREATE Gallery, Silver Spring, MD</span><span class="ex-type">Curatorial</span></div>
 <div class="ex"><span class="ex-when">Feb</span><span class="ex-what">Shortlisted, Fluxus Museum Prize for Experimental Film</span><span class="ex-where">Paros, Greece</span><span class="ex-type">Award</span></div>
@@ -125,7 +227,6 @@ footer a:hover { color: #111; }
 <div class="ex"><span class="ex-when">Nov</span><span class="ex-what">Screening with Open Secret</span><span class="ex-where">Donostia, Spain</span><span class="ex-type">Screening</span></div>
 <div class="ex"><span class="ex-when">Nov</span><span class="ex-what">Screening with Open Secret</span><span class="ex-where">Sacramento, CA</span><span class="ex-type">Screening</span></div>
 <div class="ex"><span class="ex-when">Oct</span><span class="ex-what">Published in Ternstiele Magazine</span><span class="ex-where">Brooklyn, NY</span><span class="ex-type">Publication</span></div>
-<div class="ex"><span class="ex-when">Oct</span><span class="ex-what">Published in Warrens Zine, October issue</span><span class="ex-where"></span><span class="ex-type">Publication</span></div>
 <div class="ex"><span class="ex-when">Sep</span><span class="ex-what">Screening with Open Secret</span><span class="ex-where">Melbourne, Australia</span><span class="ex-type">Screening</span></div>
 <div class="ex"><span class="ex-when">Jun</span><span class="ex-what">Screening with Eternal Terra Ear</span><span class="ex-where">Milan, Italy</span><span class="ex-type">Screening</span></div>
 <div class="ex"><span class="ex-when">Jun</span><span class="ex-what">Screening with Eternal Terra Ear</span><span class="ex-where">Venice, Italy</span><span class="ex-type">Screening</span></div>
@@ -149,16 +250,13 @@ footer a:hover { color: #111; }
 <div class="ex"><span class="ex-when">Dec</span><span class="ex-what">Occidental College Student Film Festival</span><span class="ex-where">Eagle Rock, CA</span><span class="ex-type">Screening</span></div>
 <div class="ex"><span class="ex-when">May</span><span class="ex-what">Anti-Clout Film Festival</span><span class="ex-where">Brooklyn, NY</span><span class="ex-type">Screening</span></div>
 <div class="ex"><span class="ex-when">Jan</span><span class="ex-what">Anderson Grant Recipient (3x), Occidental College</span><span class="ex-where">Los Angeles, CA</span><span class="ex-type">Award</span></div>
+<div class="ex"><span class="ex-when"></span><span class="ex-what">Group show at A Blve Rose</span><span class="ex-where">Riverside, CA</span><span class="ex-type">Exhibition</span></div>
 </div>
 
 <div class="year">
 <div class="sec">2022</div>
 <div class="ex"><span class="ex-when">Jun</span><span class="ex-what">Honorable Mention, London Short Film Festival</span><span class="ex-where">London, England</span><span class="ex-type">Award</span></div>
 </div>
-
-<!-- Needs a year before it goes live:
-<div class="ex"><span class="ex-when"></span><span class="ex-what">Group show at A Blve Rose</span><span class="ex-where">Riverside, CA</span><span class="ex-type">Exhibition</span></div>
--->
 
 <footer>
   <a href="mailto:zoeysolomon@yahoo.com">Email</a>

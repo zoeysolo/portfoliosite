@@ -10,550 +10,522 @@
     <meta property="og:description" content="Multidisciplinary artist working in botanical scanography, experimental video, and drawing.">
     <meta property="og:url" content="https://zolomon.studio/">
     <meta property="og:type" content="website">
-
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; color: var(--on-dark); overflow: hidden; height: 100vh; width: 100vw; }
 
-  body {
-    background: #0a0a0a;
-    color: #d4d0c8;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    overflow: hidden;
-    height: 100vh;
-    width: 100vw;
-    cursor: none;
-  }
-
-  /* Custom cursor */
-  #cursor {
-    position: fixed;
-    width: 8px;
-    height: 8px;
-    background: #d4d0c8;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.15s ease, opacity 0.3s ease;
-    mix-blend-mode: difference;
-  }
-
-  /* Hero */
-  #hero {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  #hero-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    opacity: 0;
-    transition: opacity 1.8s ease;
-  }
-
+  /* hero */
+  #hero { position: fixed; inset: 0; overflow: hidden; background: #0a0a0a; }
+  #hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 1.8s ease; }
   #hero-img.loaded { opacity: 1; }
-
-  /* Overlay: very subtle dark vignette */
   #hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(10,10,10,0.55) 100%);
-    pointer-events: none;
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 24%),
+      linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 45%);
   }
 
-  /* Swiss grid nav — top bar */
-  nav {
-    position: fixed;
-    z-index: 100;
-    top: 0; left: 0; right: 0;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 1.5rem 2.6rem;
-
-    mix-blend-mode: difference;
+  /* top bar */
+  .top {
+    position: fixed; z-index: 100; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 18px var(--gutter);
   }
-
-  .site-name { display: Zoey Solomon Art; }
-
-  .nav-links {
-    display: flex;
-    gap: 2.8rem;
-    list-style: none;
+  .top .wordmark { color: var(--on-dark); }
+  .top-nav { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+  .top-nav a {
+    font-size: 14px; font-weight: 500; line-height: 24px; text-transform: lowercase;
+    text-decoration: none; color: var(--on-dark); transition: color 0.2s;
   }
+  .top-nav a:hover { color: var(--signal); }
 
-  .nav-links a {
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    text-decoration: none;
-    font-weight: 500;
-    opacity: 1;
-    transition: opacity 0.25s;
+  /* bottom type */
+  #hero-type { position: fixed; z-index: 100; bottom: 0; left: 0; right: 0; padding: 0 var(--gutter) 28px; pointer-events: none; }
+  .display {
+    font-size: clamp(3rem, 11vw, 12rem); font-weight: 700; line-height: 0.9;
+    letter-spacing: -0.045em; text-transform: lowercase; color: var(--on-dark);
   }
-
-  .nav-links a:hover { opacity: 0.6; }
-
-  .nav-links a { white-space: nowrap; }
-
-  @media (max-width: 600px) {
-    nav { padding: 3rem 1rem 1rem; justify-content: center; }
-    .nav-links { gap: 1.1rem; }
-    .nav-links a { letter-spacing: 0.16em; }
+  .display::after { content: "."; color: var(--signal); }
+  .hero-line {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.85);
+    font-size: 14px; font-weight: 500; text-transform: lowercase; color: var(--on-dark);
+    pointer-events: auto;
   }
+  .arrows { display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; }
+  .arrow-btn { background: none; border: none; color: var(--on-dark); font: inherit; font-size: 16px; cursor: pointer; padding: 0 2px; transition: color 0.2s; }
+  .arrow-btn:hover { color: var(--signal); }
 
-  /* Swiss hero type block — bottom anchored */
-  #hero-type {
-    position: fixed;
-    z-index: 100;
-    bottom: 0; left: 0; right: 0;
-    padding: 0 2.4rem 2.2rem;
-    mix-blend-mode: difference;
-    pointer-events: none;
-  }
-
-  #hero-type .rule-top {
-    display: none;
-  }
-
-  #hero-type .name-block {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    column-gap: 0.3em;
-    font-size: clamp(3rem, 11vw, 13rem);
-    line-height: 0.88;
-  }
-
-  #hero-type .name-first {
-    font-size: 1em;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    white-space: nowrap;
-  }
-
-  #hero-type .name-last {
-    font-size: 1em;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    white-space: nowrap;
-    text-align: right;
-  }
-
-  #hero-type .discipline-line {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.5rem;
-  }
-
-  #hero-type .discipline-line span {
-    font-size: 0.58rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: rgba(240,236,226,0.45);
-    font-weight: 400;
-  }
-
-  /* Index counter — hidden, folded into hero-type */
-  #index-display { display: none; }
-
-  /* Arrow nav — top left corner, minimal */
-  #arrow-nav {
-    position: fixed;
-    top: 1.2rem;
-    left: 2.6rem;
-    z-index: 100;
-    display: flex;
-    gap: 1.4rem;
-    mix-blend-mode: difference;
-  }
-
-  .arrow-btn {
-    background: none;
-    border: none;
-    color: rgba(240,236,226,0.4);
-    font-size: 0.58rem;
-    letter-spacing: 0.18em;
-    cursor: none;
-    padding: 0;
-    text-transform: uppercase;
-    transition: color 0.25s;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    mix-blend-mode: difference;
-  }
-
-  .arrow-btn:hover { color: #f0ece2; }
-
-  .arrow-btn:hover { color: #f0ece2; }
-
-  /* Works overlay */
+  /* visual art overlay */
   #works-overlay {
-    position: fixed;
-    inset: 0;
-    background: #f0ece4;
-    z-index: 200;
-    overflow-y: auto;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
+    position: fixed; inset: 0; z-index: 200; overflow-y: auto;
+    background: var(--paper); color: var(--ink);
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
   }
-
-  #works-overlay.open {
-    opacity: 1;
-    pointer-events: all;
+  #works-overlay.open { opacity: 1; pointer-events: all; }
+  .works-close {
+    background: none; border: none; font: inherit; font-size: 14px; font-weight: 500;
+    line-height: 24px; color: var(--ink-muted); cursor: pointer; text-transform: lowercase; transition: color 0.2s;
   }
-
-  .works-header {
-    position: sticky;
-    top: 0;
-    background: #f0ece4;
-    padding: 1.8rem 3rem 1.4rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    z-index: 10;
-  }
-
-  .works-title {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #2a2a2a;
-    font-weight: 400;
-  }
-
-  .close-btn {
-    background: none;
-    border: none;
-    color: #999;
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    cursor: none;
-    padding: 0;
-    transition: color 0.3s;
-    font-family: inherit;
-  }
-
-  .close-btn:hover { color: #2a2a2a; }
-
+  .works-close:hover { color: var(--signal); }
+  .medium { scroll-margin-top: 70px; }
   .works-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    padding: 0 2rem 4rem;
-    background: #f0ece4;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px;
+    padding: 28px var(--gutter) 0;
   }
+  .work-item { background: none; border: none; padding: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .work-frame { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; background: var(--paper-sunk); overflow: hidden; }
+  .work-frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+  .work-caption { margin-top: 8px; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ink-muted); transition: color 0.2s; }
+  .work-item:hover .work-caption { color: var(--signal); }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 24px; }
+  .jump a { font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink-muted); text-transform: lowercase; transition: color 0.2s; }
+  .jump a:hover { color: var(--signal); }
 
-  .work-item {
-    padding: 1.6rem 1rem 2.4rem;
-    cursor: none;
-    position: relative;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  @media (max-width: 1000px) { .works-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) {
+    .top { flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 16px; }
+    .top-nav { gap: 2px 18px; }
+    .works-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
   }
-
-  .work-item-img-wrap {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.9rem;
-  }
-
-  .work-item img {
-    max-width: 100%;
-    max-height: 340px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    opacity: 1;
-    transition: opacity 0.35s ease;
-    box-shadow: 0 2px 18px rgba(0,0,0,0.10);
-  }
-
-  .work-item:hover img {
-    opacity: 0.88;
-  }
-
-  .work-caption {
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #aaa;
-    text-align: center;
-    font-weight: 400;
-    margin-top: 0.2rem;
-  }
-
-  /* About overlay */
-  #about-overlay {
-    position: fixed;
-    inset: 0;
-    background: #0a0a0a;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 12vw;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
-  }
-
-  #about-overlay.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .about-inner {
-    max-width: 520px;
-  }
-
-  .about-inner h2 {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    margin-bottom: 2.8rem;
-    font-weight: 400;
-  }
-
-  .about-inner p {
-    font-size: 0.88rem;
-    line-height: 1.85;
-    color: #9a9690;
-    font-weight: 300;
-    margin-bottom: 1.6rem;
-  }
-
-  .about-inner .contact-line {
-    margin-top: 3.2rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #666;
-  }
-
-  .about-close {
-    position: fixed;
-    top: 2.2rem;
-    right: 2.8rem;
-    background: none;
-    border: none;
-    color: #666;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    cursor: none;
-    transition: color 0.3s;
-  }
-
-  .about-close:hover { color: #f0ece2; }
 </style>
 </head>
 <body>
 
-<div id="cursor"></div>
+<section id="hero"><img id="hero-img" src="" alt="Artwork by Zoey Solomon"></section>
 
-<!-- Hero -->
-<section id="hero">
-  <img id="hero-img" src="" alt="Zoey Solomon — Visual Art">
-</section>
+<header class="top">
+  <a class="wordmark" href="index.html">zoey solomon</a>
+  <nav class="top-nav">
+    <a href="#works" onclick="openWorks(); return false;">visual art</a>
+    <a href="videowork.html">video</a>
+    <a href="cv.html">cv</a>
+    <a href="about.html">about</a>
+    <a href="contact.html">contact</a>
+  </nav>
+</header>
 
-<!-- Navigation top bar -->
-<nav>
-  <ul class="nav-links">
-    <li><a href="#" onclick="openWorks(); return false;">Visual Art</a></li>
-    <li><a href="#" onclick="openAbout(); return false;">About</a></li>
-    <li><a href="#" onclick="openVideowork(); return false;">Video</a></li>
-    <li><a href="exhibitions.html">Exhibitions</a></li>
-    <li><a href="#" onclick="openContact(); return false;">Contact</a></li>
-    <li><a href="https://prints.zolomon.studio/">Prints</a></li>
-  </ul>
-</nav>
-
-<div id="index-display">01 / 23</div>
-
-<div id="arrow-nav">
-  <button class="arrow-btn" onclick="prevImage()">←</button>
-  <button class="arrow-btn" onclick="nextImage()">→</button>
-</div>
-
-<!-- Swiss ITS name block -->
 <div id="hero-type">
-  <div class="rule-top"></div>
-  <div class="name-block">
-    <span class="name-first">Zoey</span>
-    <span class="name-last">Solomon</span>
-  </div>
-  <div class="discipline-line">
-    <span>Visual Artist</span>
-    <span id="slide-counter">01 — 23</span>
+  <div class="display">zoey solomon</div>
+  <div class="hero-line">
+    <span>visual artist</span>
+    <span class="arrows">
+      <button class="arrow-btn" onclick="step(-1)" aria-label="previous image">←</button>
+      <span id="slide-counter">01 / 33</span>
+      <button class="arrow-btn" onclick="step(1)" aria-label="next image">→</button>
+    </span>
   </div>
 </div>
 
-<!-- Works overlay -->
-<div id="works-overlay">
-  <div class="works-header">
-    <span class="works-title">Selected Works</span>
-    <button class="close-btn" onclick="closeWorks()">Home</button>
-  </div>
-  <div class="works-grid" id="works-grid"></div>
+<div id="works-overlay" aria-hidden="true">
+  <header class="site-header">
+    <a class="wordmark" href="index.html" onclick="closeWorks(); return false;">zoey solomon</a>
+    <nav class="site-nav">
+      <a href="#works" class="active" onclick="return false;">visual art</a>
+      <a href="videowork.html">video</a>
+      <a href="cv.html">cv</a>
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+      <button class="works-close" onclick="closeWorks()">close ×</button>
+    </nav>
+  </header>
+  <section class="page-intro">
+    <h1 class="page-title">visual art</h1>
+    <nav class="jump" id="jump" aria-label="mediums"></nav>
+  </section>
+  <div id="works-sections"></div>
+  <footer class="site-footer">
+    <span>© Zoey Solomon</span>
+    <nav>
+      <a href="mailto:zoeysolomon@yahoo.com">email</a>
+      <a href="https://www.youtube.com/@zoeysmk" target="_blank">youtube</a>
+      <a href="https://www.instagram.com/zoeysmk/" target="_blank">instagram</a>
+      <a href="https://github.com/zoeysolo" target="_blank">github</a>
+      <a href="https://www.linkedin.com/in/zoey-solomon-092900240" target="_blank">linkedin</a>
+    </nav>
+  </footer>
 </div>
-
-<!-- About overlay
-<div id="about-overlay">
-  <button class="about-close" onclick="closeAbout()">Close</button>
-  <div class="about-inner">
-    <h2>About</h2>
-    <p>Zoey Solomon is a visual artist working across photography, painting, and mixed media. Her practice explores the intersection of materiality, memory, and the body — tracing traces left behind in objects, spaces, and skin.</p>
-    <p>Her work has been exhibited in independent and institutional contexts, engaging questions of presence, intimacy, and the archive.</p>
-    <p class="contact-line">Available for exhibition &amp; commissions</p>
-  </div>
-</div> -->
 
 <script>
-const IMAGES = {
-  "image1.jpg": "assets/scan/eaa16ac84aff.jpg",
-  "image10.jpg": "assets/scan/7dd34a4653d2.jpg",
-  "image11.jpg": "assets/scan/1992840b8010.jpg",
-  "image12.jpg": "assets/scan/b74031e4df7d.jpg",
-  "image13.jpg": "assets/scan/a95fa0dd33b2.jpg",
-  "image14.jpg": "assets/scan/975d18f9fed7.jpg",
-  "image15.jpg": "assets/scan/26d0f2b5a20c.jpg",
-  "image16.jpg": "assets/scan/1abb63ec2edf.jpg",
-  "image17.jpg": "assets/scan/b9689a055293.jpg",
-  "image18.jpg": "assets/scan/1c1dbb2d739e.jpg",
-  "image19.jpg": "assets/scan/3ed599f0cbfa.jpg",
-  "image2.jpg": "assets/scan/cb7f2ba679de.jpg",
-  "image20.jpg": "assets/scan/159b26b21c5a.jpg",
-  "image21.jpg": "assets/scan/8439ddcab682.jpg",
-  "image22.jpg": "assets/scan/9ac3ca580f9d.jpg",
-  "image23.jpg": "assets/scan/6ca2874d2585.jpg",
-  "image24.jpg": "assets/scan/a19b364e0f74.jpg",
-  "image3.jpg": "assets/scan/55be5a974fd8.jpg",
-  "image4.jpg": "assets/scan/3b8811843442.jpg",
-  "image5.jpg": "assets/scan/20971f376af4.jpg",
-  "image6.jpg": "assets/scan/4bd8202ec42d.jpg",
-  "image8.jpg": "assets/scan/9f915fbcfecf.jpg",
-  "image9.jpg": "assets/scan/0b1ede456e72.jpg"
-};
+// Visual Art, grouped by medium. "hero": true puts a piece in the home slideshow.
+const WORKS = [
+ {
+  "title": "painting",
+  "sub": "Recent paintings.",
+  "items": [
+   {
+    "src": "assets/work/portrait-blue-hair.jpg",
+    "cap": "painting",
+    "hero": true
+   },
+   {
+    "src": "assets/work/portrait-yellow-face.jpg",
+    "cap": "painting",
+    "hero": true
+   },
+   {
+    "src": "assets/work/flowers-painting.jpg",
+    "cap": "painting",
+    "hero": true
+   }
+  ]
+ },
+ {
+  "title": "drawing",
+  "sub": "Pen and ink, colored pencil and graphite, mostly faces.",
+  "items": [
+   {
+    "src": "assets/scan/eaa16ac84aff.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/7dd34a4653d2.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/1992840b8010.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/26d0f2b5a20c.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/b9689a055293.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/8439ddcab682.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/9ac3ca580f9d.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/3b8811843442.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/4bd8202ec42d.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/0b1ede456e72.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/159b26b21c5a.jpg",
+    "cap": "pen and ink",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/975d18f9fed7.jpg",
+    "cap": "colored pencil",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/20971f376af4.jpg",
+    "cap": "colored pencil",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/9f915fbcfecf.jpg",
+    "cap": "graphite",
+    "hero": true
+   },
+   {
+    "src": "assets/work/pen-portrait-park.jpg",
+    "cap": "pen portrait from life",
+    "hero": true
+   },
+   {
+    "src": "assets/work/sketchbook-dome.jpg",
+    "cap": "ink, sketchbook",
+    "hero": true
+   }
+  ]
+ },
+ {
+  "title": "scanography",
+  "sub": "Real flowers on a flatbed scanner, some moved while the scan runs.",
+  "items": [
+   {
+    "src": "assets/scan/b74031e4df7d.jpg",
+    "cap": "scanography",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/a95fa0dd33b2.jpg",
+    "cap": "scanography",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/1c1dbb2d739e.jpg",
+    "cap": "scanography",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/3ed599f0cbfa.jpg",
+    "cap": "scanography",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/cb7f2ba679de.jpg",
+    "cap": "scanography",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/6ca2874d2585.jpg",
+    "cap": "scanography",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/a19b364e0f74.jpg",
+    "cap": "scanography",
+    "hero": true
+   },
+   {
+    "src": "assets/scan/55be5a974fd8.jpg",
+    "cap": "scanography",
+    "hero": true
+   }
+  ]
+ },
+ {
+  "title": "sculpture",
+  "sub": "Dream Sculpture came to me in a dream: a cast of my hands, piled with cookies for visitors to eat out of. Made for Silver Plated Secrets at MorYork, 2025.",
+  "items": [
+   {
+    "src": "assets/scan/1abb63ec2edf.jpg",
+    "cap": "Dream Sculpture, 2025",
+    "hero": true
+   },
+   {
+    "src": "assets/work/dream-sculpture-close.jpg",
+    "cap": "Dream Sculpture, installed",
+    "hero": true
+   },
+   {
+    "src": "assets/work/dream-sculpture-cookie.jpg",
+    "cap": "Dream Sculpture, a visitor takes a cookie",
+    "hero": false
+   },
+   {
+    "src": "assets/work/dream-sculpture-pedestal.jpg",
+    "cap": "Dream Sculpture, on its pedestal",
+    "hero": false
+   },
+   {
+    "src": "assets/work/dream-sculpture-top.jpg",
+    "cap": "Dream Sculpture, from above",
+    "hero": false
+   }
+  ]
+ },
+ {
+  "title": "restoration painting",
+  "sub": "Decorative wall medallions painted and carved at the Built Heritage Conservation Training Camp, Bánffy Castle, Bonțida, Romania, 2026.",
+  "items": [
+   {
+    "src": "assets/work/banffy-red-green-medallion.jpg",
+    "cap": "Bánffy Castle, 2026",
+    "hero": true
+   },
+   {
+    "src": "assets/work/banffy-blue-medallion.jpg",
+    "cap": "Bánffy Castle, 2026",
+    "hero": true
+   },
+   {
+    "src": "assets/work/banffy-painting-process.jpg",
+    "cap": "painting in progress",
+    "hero": false
+   },
+   {
+    "src": "assets/work/banffy-carving-process.jpg",
+    "cap": "carving in progress",
+    "hero": false
+   }
+  ]
+ },
+ {
+  "title": "mosaic",
+  "sub": "Made as an Arts on the Block apprentice for the Montgomery County Department of Transportation, 2019, from the first tiles to a panel set into the sidewalk.",
+  "items": [
+   {
+    "src": "assets/work/mosaic-trees-panel.jpg",
+    "cap": "Arts on the Block, 2019",
+    "hero": true
+   },
+   {
+    "src": "assets/work/mosaic-sidewalk-installed.jpg",
+    "cap": "installed in the sidewalk",
+    "hero": true
+   },
+   {
+    "src": "assets/work/mosaic-sun-in-progress.jpg",
+    "cap": "in progress",
+    "hero": false
+   }
+  ]
+ },
+ {
+  "title": "curation & installation",
+  "sub": "Installing and opening shows I curated or helped set up. Full details are on the cv page.",
+  "items": [
+   {
+    "src": "assets/work/cd-title-wall.jpg",
+    "cap": "Cognitive Dissonance, title wall",
+    "hero": false
+   },
+   {
+    "src": "assets/work/cd-view-wide.jpg",
+    "cap": "Cognitive Dissonance, photo by Jonah Ifcher",
+    "hero": false
+   },
+   {
+    "src": "assets/work/cd-view-tall.jpg",
+    "cap": "Cognitive Dissonance, photo by Jonah Ifcher",
+    "hero": false
+   },
+   {
+    "src": "assets/work/cd-labels.jpg",
+    "cap": "Cognitive Dissonance, photo by Jonah Ifcher",
+    "hero": false
+   },
+   {
+    "src": "assets/work/sps-install-wide.jpg",
+    "cap": "Silver Plated Secrets, install",
+    "hero": false
+   },
+   {
+    "src": "assets/work/sps-install-pegboard.jpg",
+    "cap": "Silver Plated Secrets, install",
+    "hero": false
+   },
+   {
+    "src": "assets/work/sps-padded-frame.jpg",
+    "cap": "Silver Plated Secrets, opening",
+    "hero": false
+   },
+   {
+    "src": "assets/work/sps-opening-1.jpg",
+    "cap": "Silver Plated Secrets, opening",
+    "hero": false
+   },
+   {
+    "src": "assets/work/sps-opening-2.jpg",
+    "cap": "Silver Plated Secrets, opening",
+    "hero": false
+   },
+   {
+    "src": "assets/work/sps-opening-3.jpg",
+    "cap": "Silver Plated Secrets, opening",
+    "hero": false
+   },
+   {
+    "src": "assets/work/sps-flyer.jpg",
+    "cap": "Silver Plated Secrets, flyer",
+    "hero": false
+   },
+   {
+    "src": "assets/work/install-measuring.jpg",
+    "cap": "hanging a group show",
+    "hero": false
+   },
+   {
+    "src": "assets/work/install-carrying.jpg",
+    "cap": "moving work for a group show",
+    "hero": false
+   }
+  ]
+ }
+];
 
-const keys = Object.keys(IMAGES);
+const HERO = WORKS.flatMap(s => s.items.filter(i => i.hero));
 let current = 0;
 
-function showImage(index) {
+function show(src) {
   const img = document.getElementById('hero-img');
   img.classList.remove('loaded');
-  setTimeout(() => {
-    img.src = IMAGES[keys[index]];
-    img.onload = () => img.classList.add('loaded');
-  }, 200);
-  const counter = document.getElementById('slide-counter');
-  if (counter) counter.textContent =
-    String(index + 1).padStart(2, '0') + ' — ' + String(keys.length).padStart(2, '0');
+  setTimeout(() => { img.src = src; img.onload = () => img.classList.add('loaded'); }, 200);
 }
-
-function nextImage() {
-  current = (current + 1) % keys.length;
-  showImage(current);
+function showIndex(i) {
+  current = (i + HERO.length) % HERO.length;
+  show(HERO[current].src);
+  document.getElementById('slide-counter').textContent =
+    String(current + 1).padStart(2, '0') + ' / ' + String(HERO.length).padStart(2, '0');
 }
+let timer = setInterval(() => showIndex(current + 1), 7000);
+function step(d) { clearInterval(timer); showIndex(current + d); timer = setInterval(() => showIndex(current + 1), 7000); }
 
-function prevImage() {
-  current = (current - 1 + keys.length) % keys.length;
-  showImage(current);
-}
-
-// Auto-advance every 7s
-let autoTimer = setInterval(nextImage, 7000);
-
-// Keyboard nav
 document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') { clearInterval(autoTimer); nextImage(); autoTimer = setInterval(nextImage, 7000); }
-  if (e.key === 'ArrowLeft') { clearInterval(autoTimer); prevImage(); autoTimer = setInterval(nextImage, 7000); }
-  // if (e.key === 'Escape') { closeWorks(); closeAbout(); }
+  if (e.key === 'Escape') closeWorks();
+  if (document.getElementById('works-overlay').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
 });
 
-// Works grid
-function openWorks() {
-  const grid = document.getElementById('works-grid');
-  if (!grid.children.length) {
-    keys.forEach((k, i) => {
-      const div = document.createElement('div');
-      div.className = 'work-item';
+function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
 
-      const wrap = document.createElement('div');
-      wrap.className = 'work-item-img-wrap';
-
-      const img = document.createElement('img');
-      img.loading = 'lazy';
-      img.src = IMAGES[k];
-      img.alt = 'Work ' + (i+1);
-
-      const cap = document.createElement('div');
-      cap.className = 'work-caption';
-      cap.textContent = String(i + 1).padStart(2, '0');
-
-      wrap.appendChild(img);
-      div.appendChild(wrap);
-      div.appendChild(cap);
-      div.onclick = () => { current = i; showImage(i); closeWorks(); };
-      grid.appendChild(div);
+function buildWorks() {
+  const wrap = document.getElementById('works-sections');
+  const jump = document.getElementById('jump');
+  if (wrap.children.length) return;
+  WORKS.forEach(sec => {
+    const id = slug(sec.title);
+    const a = document.createElement('a'); a.href = '#' + id; a.textContent = sec.title;
+    a.onclick = e => { e.preventDefault(); document.getElementById(id).scrollIntoView({behavior: 'smooth'}); };
+    jump.appendChild(a);
+    const s = document.createElement('section'); s.className = 'medium'; s.id = id;
+    s.innerHTML = '<div class="fb-section-head"><h2 class="fb-heading"></h2><p class="fb-sub"></p></div><div class="works-grid"></div>';
+    s.querySelector('.fb-heading').textContent = sec.title;
+    s.querySelector('.fb-sub').textContent = sec.sub;
+    const grid = s.querySelector('.works-grid');
+    sec.items.forEach(item => {
+      const b = document.createElement('button'); b.className = 'work-item';
+      b.innerHTML = '<div class="work-frame"><img loading="lazy"></div><div class="work-caption"></div>';
+      b.querySelector('img').src = item.src;
+      b.querySelector('img').alt = item.cap;
+      b.querySelector('.work-caption').textContent = item.cap;
+      b.onclick = () => {
+        const i = HERO.indexOf(item);
+        clearInterval(timer);
+        if (i >= 0) showIndex(i); else show(item.src);
+        timer = setInterval(() => showIndex(current + 1), 7000);
+        closeWorks();
+      };
+      grid.appendChild(b);
     });
-  }
-  document.getElementById('works-overlay').classList.add('open');
+    wrap.appendChild(s);
+  });
 }
 
+function openWorks() {
+  buildWorks();
+  const o = document.getElementById('works-overlay');
+  o.classList.add('open'); o.setAttribute('aria-hidden', 'false');
+  if (location.hash !== '#works') history.replaceState(null, '', '#works');
+}
 function closeWorks() {
-  document.getElementById('works-overlay').classList.remove('open');
+  const o = document.getElementById('works-overlay');
+  o.classList.remove('open'); o.setAttribute('aria-hidden', 'true');
+  if (location.hash) history.replaceState(null, '', location.pathname);
 }
 
-// function openAbout() {
-//   document.getElementById('about-overlay').classList.add('open');
-// }
-
-// function closeAbout() {
-//   document.getElementById('about-overlay').classList.remove('open');
-// }
-
-// Custom cursor
-const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
-});
-
-// Init
-showImage(0);
-
-
-function openVideowork() {
-  window.location.href = "videowork.html";
-}
-
-function openContact() {
-  window.location.href = "contact.html";
-}
-function openAbout() {
-  window.location.href = "about.html";
-}
+showIndex(0);
+if (location.hash === '#works') openWorks();
 </script>
 </body>
 </html>
-

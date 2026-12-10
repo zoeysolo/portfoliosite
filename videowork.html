@@ -3,481 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zoey Solomon — Video</title>
+<title>Video · Zoey Solomon</title>
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: #0a0a0a;
-    color: #d4d0c8;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    overflow: auto;
-    height: 100vh;
-    width: 100vw;
-    cursor: default;
-  }
-
-  /* Custom cursor */
-  #cursor {
-    position: fixed;
-    width: 8px;
-    height: 8px;
-    background: #d4d0c8;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.15s ease, opacity 0.3s ease;
-    mix-blend-mode: difference;
-  }
-
-  /* Hero */
-  #hero {
-    position: fixed;
-    inset: 0;
-    overflow: auto;
-  }
-
-  #hero-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    opacity: 0;
-    transition: opacity 1.8s ease;
-  }
-
-  #hero-img.loaded { opacity: 1; }
-
-  /* Overlay: very subtle dark vignette */
-  #hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(10,10,10,0.55) 100%);
-    pointer-events: none;
-  }
-
-  /* Swiss grid nav — top bar */
-  nav {
-    position: fixed;
-    z-index: 100;
-    top: 0; left: 0; right: 0;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 1.5rem 2.6rem;
-
-    mix-blend-mode: difference;
-  }
-
-  .site-name { display: Zoey Solomon Art; }
-
-  .nav-links {
-    display: flex;
-    gap: 2.8rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    text-decoration: none;
-    font-weight: 500;
-    opacity: 1;
-    transition: opacity 0.25s;
-  }
-
-  .nav-links a:hover { opacity: 0.6; }
-
-  /* Swiss hero type block — bottom anchored */
-  #hero-type {
-    position: fixed;
-    z-index: 100;
-    bottom: 0; left: 0; right: 0;
-    padding: 0 2.4rem 2.2rem;
-    mix-blend-mode: difference;
-    pointer-events: none;
-  }
-
-  #hero-type .rule-top {
-    display: none;
-  }
-
-  #hero-type .name-block {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    line-height: 0.88;
-  }
-
-  #hero-type .name-first {
-    font-size: clamp(5rem, 13vw, 13rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    white-space: nowrap;
-  }
-
-  #hero-type .name-last {
-    font-size: clamp(5rem, 13vw, 13rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    white-space: nowrap;
-    text-align: right;
-  }
-
-  #hero-type .discipline-line {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.5rem;
-  }
-
-  #hero-type .discipline-line span {
-    font-size: 0.58rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: rgba(240,236,226,0.45);
-    font-weight: 400;
-  }
-
-  /* Index counter — hidden, folded into hero-type */
-  #index-display { display: none; }
-
-  /* Arrow nav — top left corner, minimal */
-  #arrow-nav {
-    position: fixed;
-    top: 1.2rem;
-    left: 2.6rem;
-    z-index: 100;
-    display: flex;
-    gap: 1.4rem;
-    mix-blend-mode: difference;
-  }
-
-  .arrow-btn {
-    background: none;
-    border: none;
-    color: rgba(240,236,226,0.4);
-    font-size: 0.58rem;
-    letter-spacing: 0.18em;
-    cursor: none;
-    padding: 0;
-    text-transform: uppercase;
-    transition: color 0.25s;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    mix-blend-mode: difference;
-  }
-
-  .arrow-btn:hover { color: #f0ece2; }
-
-  .arrow-btn:hover { color: #f0ece2; }
-
-  /* Works overlay */
-  #works-overlay {
-    position: fixed;
-    inset: 0;
-    background: #f0ece4;
-    z-index: 200;
-    overflow-y: auto;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
-  }
-
-  #works-overlay.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .works-header {
-    position: sticky;
-    top: 0;
-    background: #f0ece4;
-    padding: 1.8rem 3rem 1.4rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    z-index: 10;
-  }
-
-  .works-title {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #2a2a2a;
-    font-weight: 400;
-  }
-
-  .close-btn {
-    background: none;
-    border: none;
-    color: #999;
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    cursor: none;
-    padding: 0;
-    transition: color 0.3s;
-    font-family: inherit;
-  }
-
-  .close-btn:hover { color: #2a2a2a; }
-
-  .works-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    padding: 0 2rem 4rem;
-    background: #f0ece4;
-  }
-
-  .work-item {
-    padding: 1.6rem 1rem 2.4rem;
-    cursor: none;
-    position: relative;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .work-item-img-wrap {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.9rem;
-  }
-
-  .work-item img {
-    max-width: 100%;
-    max-height: 340px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    opacity: 1;
-    transition: opacity 0.35s ease;
-    box-shadow: 0 2px 18px rgba(0,0,0,0.10);
-  }
-
-  .work-item:hover img {
-    opacity: 0.88;
-  }
-
-  .work-caption {
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #aaa;
-    text-align: center;
-    font-weight: 400;
-    margin-top: 0.2rem;
-  }
-
-  /* About overlay */
-  #about-overlay {
-    position: fixed;
-    inset: 0;
-    background: #0a0a0a;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 12vw;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
-  }
-
-  #about-overlay.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .about-inner {
-    max-width: 520px;
-  }
-
-  .about-inner h2 {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #f0ece2;
-    margin-bottom: 2.8rem;
-    font-weight: 400;
-  }
-
-  .about-inner p {
-    font-size: 0.88rem;
-    line-height: 1.85;
-    color: #9a9690;
-    font-weight: 300;
-    margin-bottom: 1.6rem;
-  }
-
-  .about-inner .contact-line {
-    margin-top: 3.2rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #666;
-  }
-
-  .about-close {
-    position: fixed;
-    top: 2.2rem;
-    right: 2.8rem;
-    background: none;
-    border: none;
-    color: #666;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    cursor: none;
-    transition: color 0.3s;
-  }
-
-  .about-close:hover { color: #f0ece2; }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  background: #edeae4;
-  color: #111;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 13px;
-  line-height: 1;
-}
-
-header {
-  padding: 40px 48px 32px;
-  border-bottom: 1px solid #111;
-}
-
-.name {
-  font-size: clamp(40px, 6vw, 80px);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-}
-
-.sec {
-  padding: 20px 48px 8px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #999;
-}
-
+.sec-head { padding: 56px var(--gutter) 0; }
+.sec-head .fb-heading { padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
 .row {
   display: grid;
-  grid-template-columns: 200px 1fr 200px;
+  grid-template-columns: 200px 1fr 180px;
   gap: 28px;
-  padding: 18px 48px;
-  border-top: 1px solid #d4d0c8;
+  margin: 0 var(--gutter);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: inherit;
-  transition: background 0.08s;
-  cursor: pointer;
   align-items: start;
 }
-
-.row:hover { background: #e4e0d9; }
-.row:last-of-type { border-bottom: 1px solid #d4d0c8; }
-
-.row-img {
-  width: 200px;
-  height: 113px;
-  object-fit: cover;
-  display: block;
-  flex-shrink: 0;
-}
-
-.row-body { }
-
-.row-title {
-  font-size: clamp(17px, 1.8vw, 22px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  margin-bottom: 8px;
-  line-height: 1.1;
-}
-
-.row-desc {
-  font-size: 11px;
-  color: #888;
-  line-height: 1.65;
-  max-width: 460px;
-}
-
-.row-meta {
-  font-size: 10px;
-  color: #bbb;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.9;
-  text-align: right;
-}
-
-/* floating preview */
+.row-img { width: 200px; aspect-ratio: 16 / 9; height: auto; object-fit: cover; display: block; background: var(--paper-sunk); }
+.row-title { font-size: clamp(16px, 1.6vw, 20px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 6px; transition: color 0.2s; }
+.row:hover .row-title { color: var(--signal); }
+.row-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.5; max-width: 52ch; }
+.row-meta { font-size: 13px; font-weight: 500; color: var(--ink-muted); line-height: 1.6; text-align: right; text-transform: lowercase; }
 #pv {
-  position: fixed;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0;
-  transition: opacity 0.15s;
-  width: 340px;
-  aspect-ratio: 16/9;
-  background: #000;
-  outline: 1px solid #c8c4bc;
+  position: fixed; pointer-events: none; z-index: 999; opacity: 0;
+  transition: opacity 0.15s; width: 340px; aspect-ratio: 16 / 9;
+  background: #000; outline: 1px solid var(--ink);
 }
 #pv.on { opacity: 1; }
 #pv iframe { width: 100%; height: 100%; border: none; display: block; pointer-events: none; }
-
-footer {
-  padding: 24px 48px 48px;
-  display: flex;
-  gap: 20px;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #bbb;
-  margin-top: 8px;
-}
-footer a { color: #bbb; text-decoration: none; }
-footer a:hover { color: #111; }
-
-@media (max-width: 700px) {
-  .row { grid-template-columns: 1fr; gap: 12px; }
-  .row-img { width: 100%; height: 180px; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr; gap: 10px; }
+  .row-img { width: 100%; }
   .row-meta { text-align: left; }
   #pv { display: none; }
-  header, .sec, .row, footer { padding-left: 20px; padding-right: 20px; }
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="name">Zoey Solomon</div>
+<header class="site-header">
+  <a class="wordmark" href="index.html">zoey solomon</a>
+  <nav class="site-nav">
+    <a href="index.html#works">visual art</a>
+    <a href="videowork.html" class="active">video</a>
+    <a href="cv.html">cv</a>
+    <a href="about.html">about</a>
+    <a href="contact.html">contact</a>
+  </nav>
 </header>
-<div class="header-right">
-      <nav class="nav">
-      
-        <a href="index.html">Home</a>
-      </nav>
-      <!-- <span class="header-index">003</span> -->
-    </div>
-<div class="sec">Documentary</div>
+
+<section class="page-intro">
+  <h1 class="page-title">video</h1>
+  <p class="fb-sub">Documentary, experimental video and internet art, live coding, and art and technology projects, newest first in each section.</p>
+</section>
+
+<div class="sec-head"><h2 class="fb-heading">documentary</h2></div>
 
 <a class="row" href="https://youtu.be/YlVeNaOMC7c" target="_blank"
    data-embed="https://www.youtube.com/embed/YlVeNaOMC7c?autoplay=1&mute=1&controls=0&loop=1&playlist=YlVeNaOMC7c">
@@ -549,7 +129,7 @@ footer a:hover { color: #111; }
   <div class="row-meta">Short Film<br>2022</div>
 </a>
 
-<div class="sec">Experimental / Video Art / Internet Art</div>
+<div class="sec-head"><h2 class="fb-heading">experimental / video art / internet art</h2></div>
 
 <a class="row" href="https://youtu.be/11yHgLUMnfo" target="_blank"
    data-embed="https://www.youtube.com/embed/11yHgLUMnfo?autoplay=1&mute=1&controls=0&loop=1&playlist=11yHgLUMnfo">
@@ -611,7 +191,7 @@ footer a:hover { color: #111; }
   <div class="row-meta">Video Art<br>2022</div>
 </a>
 
-<div class="sec">Live Coding</div>
+<div class="sec-head"><h2 class="fb-heading">live coding</h2></div>
 
 <a class="row" href="https://youtu.be/ez4p1h5yz_w" target="_blank"
    data-embed="https://www.youtube.com/embed/ez4p1h5yz_w?autoplay=1&mute=1&controls=0&loop=1&playlist=ez4p1h5yz_w">
@@ -637,7 +217,7 @@ footer a:hover { color: #111; }
   <div class="row-meta">Live Coding<br>2026</div>
 </a>
 
-<div class="sec">Music</div>
+<div class="sec-head"><h2 class="fb-heading">music</h2></div>
 
 <a class="row" href="https://youtu.be/pm8UY70SmaA" target="_blank"
    data-embed="https://www.youtube.com/embed/pm8UY70SmaA?autoplay=1&mute=1&controls=0&loop=1&playlist=pm8UY70SmaA">
@@ -649,7 +229,7 @@ footer a:hover { color: #111; }
   <div class="row-meta">Music<br>2026</div>
 </a>
 
-<div class="sec">Art / Tech / 3D</div>
+<div class="sec-head"><h2 class="fb-heading">art / tech / 3d</h2></div>
 
 <a class="row" href="https://drive.google.com/file/d/1awXA4bfjJRHTS0C65PzZaNT2N2vw9qg0/view?usp=sharing" target="_blank"
    data-embed="none">
@@ -663,17 +243,20 @@ footer a:hover { color: #111; }
   <div class="row-meta">3D / Hardware<br>2026</div>
 </a>
 
-<footer>
-  <a href="/cdn-cgi/l/email-protection#d9a3b6bca0aab6b5b6b4b6b799a0b8b1b6b6f7bab6b4">Email</a>
-  <a href="https://www.youtube.com/@zoeysmk" target="_blank">YouTube</a>
-  <a href="https://www.instagram.com/zoeysmk/" target="_blank">Instagram</a>
-  <a href="https://github.com/zoeysolo" target="_blank">GitHub</a>
-  <a href="https://www.linkedin.com/in/zoey-solomon-092900240" target="_blank">LinkedIn</a>
+<footer class="site-footer">
+  <span>© Zoey Solomon</span>
+  <nav>
+    <a href="mailto:zoeysolomon@yahoo.com">email</a>
+    <a href="https://www.youtube.com/@zoeysmk" target="_blank">youtube</a>
+    <a href="https://www.instagram.com/zoeysmk/" target="_blank">instagram</a>
+    <a href="https://github.com/zoeysolo" target="_blank">github</a>
+    <a href="https://www.linkedin.com/in/zoey-solomon-092900240" target="_blank">linkedin</a>
+  </nav>
 </footer>
 
 <div id="pv"></div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const pv = document.getElementById("pv");
 let timer = null, cur = null;
 

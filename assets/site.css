@@ -1,0 +1,140 @@
+/* Shared styles for zolomon.studio
+   Flatbed type system (one grotesque face, lowercase interface,
+   red period after headlines, 1px rules, square edges) on the
+   site's own paper-and-ink colors. */
+
+:root {
+  --paper: #edeae4;
+  --paper-sunk: #e2ded6;
+  --ink: #111111;
+  --ink-muted: #555555;
+  --ink-quiet: #8a8780;
+  --line: #d4d0c8;
+  --signal: #e30613;
+  --on-dark: #f0ece2;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gutter: 44px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+/* ── header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 18px var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+.wordmark {
+  font-size: 1.288rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: lowercase;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.wordmark::after { content: "."; color: var(--signal); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.site-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  text-transform: lowercase;
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color 0.2s;
+}
+.site-nav a:hover { color: var(--signal); }
+.site-nav a.active { color: var(--ink); }
+
+/* ── type ── */
+.page-title {
+  font-size: clamp(2.5rem, 6.5vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
+}
+.page-title::after,
+.fb-heading::after { content: "."; color: var(--signal); }
+.fb-heading {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+.fb-sub { font-size: 15px; line-height: 1.45; color: var(--ink-muted); max-width: 60ch; }
+.fb-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+.page-intro {
+  padding: 56px var(--gutter) 40px;
+  border-bottom: 1px solid var(--ink);
+}
+.page-intro .fb-sub { margin-top: 16px; }
+
+/* section heading block: heading, 1px ink rule, subcopy */
+.fb-section-head {
+  padding: 56px var(--gutter) 0;
+}
+.fb-section-head .fb-heading {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+.fb-section-head .fb-sub { margin-top: 12px; }
+
+/* ── footer ── */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 28px var(--gutter) 40px;
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.site-footer a {
+  text-transform: lowercase;
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color 0.2s;
+}
+.site-footer a:hover { color: var(--signal); }
+
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
+  .site-header { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 16px; padding-bottom: 14px; }
+  .site-nav { gap: 2px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

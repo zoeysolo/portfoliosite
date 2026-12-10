@@ -158,7 +158,8 @@
 </div>
 
 <script>
-// Visual Art, grouped by medium. "hero": true puts a piece in the home slideshow.
+// Visual Art, grouped by medium. "hero": true puts a piece in the home slideshow;
+// "lead": true makes it the first image the slideshow opens on.
 const WORKS = [
  {
   "title": "Drawing",
@@ -273,7 +274,8 @@ const WORKS = [
    {
     "src": "assets/scan/cb7f2ba679de.jpg",
     "cap": "Scanography",
-    "hero": true
+    "hero": true,
+    "lead": true
    },
    {
     "src": "assets/scan/6ca2874d2585.jpg",
@@ -443,7 +445,8 @@ const WORKS = [
  }
 ];
 
-const HERO = WORKS.flatMap(s => s.items.filter(i => i.hero));
+const HERO = WORKS.flatMap(s => s.items.filter(i => i.hero))
+  .sort((a, b) => (b.lead ? 1 : 0) - (a.lead ? 1 : 0));
 let current = 0;
 
 function show(src) {
